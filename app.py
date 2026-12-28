@@ -242,6 +242,16 @@ class MovieGenreAnalysis(BaseModel):
 
  
 
+def render_html(markup: str) -> None:
+
+    """Supprime l'indentation des lignes HTML pour éviter les blocs de code Markdown."""
+
+    cleaned = "\n".join(line.strip() for line in markup.splitlines() if line.strip())
+
+    st.markdown(cleaned, unsafe_allow_html=True)
+
+ 
+
 def inject_latent_css(is_rtl: bool = False) -> None:
 
     """Injecte le système de design inspiré de Latent (Awwwards) : charbon, monospace, cadres 1px, accent rouge-orange."""
@@ -332,9 +342,7 @@ def inject_latent_css(is_rtl: bool = False) -> None:
 
  
 
-    st.markdown(
-
-        f"""
+    render_html(f"""
 
         <style>
 
@@ -1094,11 +1102,7 @@ def inject_latent_css(is_rtl: bool = False) -> None:
 
         </style>
 
-        """,
-
-        unsafe_allow_html=True,
-
-    )
+        """)
 
  
 
@@ -1398,13 +1402,7 @@ with st.sidebar:
 
  
 
-    st.markdown(
-
-        f'<div class="latent-eyebrow">{t(lang, "sidebar_eyebrow")}</div>',
-
-        unsafe_allow_html=True,
-
-    )
+    render_html(f'<div class="latent-eyebrow">{t(lang, "sidebar_eyebrow")}</div>')
 
     selected_model = st.selectbox(
 
@@ -1420,9 +1418,7 @@ with st.sidebar:
 
     model_desc = MODEL_PROFILES.get(lang, MODEL_PROFILES["fr"]).get(selected_model, "")
 
-    st.markdown(
-
-        f"""
+    render_html(f"""
 
         <div class="model-profile-box">
 
@@ -1432,21 +1428,11 @@ with st.sidebar:
 
         </div>
 
-        """,
-
-        unsafe_allow_html=True,
-
-    )
+        """)
 
  
 
-    st.markdown(
-
-        f'<div class="latent-section-label"><span>{t(lang, "telemetry_section")}</span></div>',
-
-        unsafe_allow_html=True,
-
-    )
+    render_html(f'<div class="latent-section-label"><span>{t(lang, "telemetry_section")}</span></div>')
 
     total_fb, acc_fb = load_feedback_stats()
 
@@ -1470,21 +1456,13 @@ with st.sidebar:
 
     if st.session_state.history:
 
-        st.markdown(
-
-            f'<div class="latent-section-label"><span>{t(lang, "session_log")}</span></div>',
-
-            unsafe_allow_html=True,
-
-        )
+        render_html(f'<div class="latent-section-label"><span>{t(lang, "session_log")}</span></div>')
 
         for item in reversed(st.session_state.history[-5:]):
 
             g_lbl = genre_label(lang, item["genre"])
 
-            st.markdown(
-
-                f"`{item['score']:02d}%` **{g_lbl}** · _{item['filename']}_"
+            render_html(f"`{item['score']:02d}%` **{g_lbl}** · _{item['filename']}_"
 
             )
 
@@ -1492,7 +1470,7 @@ with st.sidebar:
 
 # --- Hero éditorial technique ---
 
-st.markdown(
+render_html(
 
     f"""
 
@@ -1506,9 +1484,7 @@ st.markdown(
 
     </div>
 
-    """,
-
-    unsafe_allow_html=True,
+    """
 
 )
 
@@ -1516,9 +1492,7 @@ st.markdown(
 
 # --- Section 01 : Exemples cliquables façon Latent ---
 
-st.markdown(
-
-    f"""
+render_html(f"""
 
     <div class="latent-section-label">
 
@@ -1528,11 +1502,7 @@ st.markdown(
 
     </div>
 
-    """,
-
-    unsafe_allow_html=True,
-
-)
+    """)
 
  
 
@@ -1550,15 +1520,13 @@ for col, sample in zip(sample_cols, SAMPLE_POSTERS):
 
     with col:
 
-        st.markdown(f'<div class="{card_cls}">', unsafe_allow_html=True)
+        render_html(f'<div class="{card_cls}">')
 
         if sample_path.exists():
 
             st.image(str(sample_path), use_container_width=True)
 
-        st.markdown(
-
-            f"""
+        render_html(f"""
 
             <div class="sample-meta">
 
@@ -1572,11 +1540,7 @@ for col, sample in zip(sample_cols, SAMPLE_POSTERS):
 
             </div>
 
-            """,
-
-            unsafe_allow_html=True,
-
-        )
+            """)
 
         btn_label = (
 
@@ -1600,9 +1564,7 @@ for col, sample in zip(sample_cols, SAMPLE_POSTERS):
 
 # --- Section 02 : Upload personnel ---
 
-st.markdown(
-
-    f"""
+render_html(f"""
 
     <div class="latent-section-label">
 
@@ -1612,11 +1574,7 @@ st.markdown(
 
     </div>
 
-    """,
-
-    unsafe_allow_html=True,
-
-)
+    """)
 
  
 
@@ -1692,19 +1650,11 @@ if active_bytes and active_name:
 
     if is_sample_source:
 
-        st.markdown(
-
-            f'<div class="sample-banner">{t(lang, "sample_banner", name=html.escape(active_name))}</div>',
-
-            unsafe_allow_html=True,
-
-        )
+        render_html(f'<div class="sample-banner">{t(lang, "sample_banner", name=html.escape(active_name))}</div>')
 
  
 
-    st.markdown(
-
-        f"""
+    render_html(f"""
 
         <div id="workspace-analyse-visuelle" class="latent-section-label">
 
@@ -1714,11 +1664,7 @@ if active_bytes and active_name:
 
         </div>
 
-        """,
-
-        unsafe_allow_html=True,
-
-    )
+        """)
 
  
 
@@ -1790,9 +1736,7 @@ if active_bytes and active_name:
 
         st.image(image, use_container_width=True)
 
-        st.markdown(
-
-            f"""
+        render_html(f"""
 
             <div class="telemetry-strip">
 
@@ -1810,11 +1754,7 @@ if active_bytes and active_name:
 
             </div>
 
-            """,
-
-            unsafe_allow_html=True,
-
-        )
+            """)
 
  
 
@@ -1938,9 +1878,7 @@ if active_bytes and active_name:
 
                 reject_reason = res.get("raison_rejet") or ""
 
-                st.markdown(
-
-                    f"""
+                render_html(f"""
 
                     <div class="lab-card" style="border: 1px solid #FF4D00; background: #141112;">
 
@@ -1960,11 +1898,7 @@ if active_bytes and active_name:
 
                     </div>
 
-                    """,
-
-                    unsafe_allow_html=True,
-
-                )
+                    """)
 
             else:
 
@@ -1990,9 +1924,7 @@ if active_bytes and active_name:
 
                     )
 
-                    st.markdown(
-
-                        f"""
+                    render_html(f"""
 
                         <div class="lab-card-accent">
 
@@ -2004,17 +1936,11 @@ if active_bytes and active_name:
 
                         </div>
 
-                        """,
-
-                        unsafe_allow_html=True,
-
-                    )
+                        """)
 
                 with k2:
 
-                    st.markdown(
-
-                        f"""
+                    render_html(f"""
 
                         <div class="lab-card">
 
@@ -2030,11 +1956,7 @@ if active_bytes and active_name:
 
                         </div>
 
-                        """,
-
-                        unsafe_allow_html=True,
-
-                    )
+                        """)
 
  
 
@@ -2062,9 +1984,7 @@ if active_bytes and active_name:
 
  
 
-                st.markdown(
-
-                    f"""
+                render_html(f"""
 
                     <div class="lab-card">
 
@@ -2080,11 +2000,7 @@ if active_bytes and active_name:
 
                     </div>
 
-                    """,
-
-                    unsafe_allow_html=True,
-
-                )
+                    """)
 
  
 
@@ -2096,9 +2012,7 @@ if active_bytes and active_name:
 
                 )
 
-                st.markdown(
-
-                    f"""
+                render_html(f"""
 
                     <div class="lab-card">
 
@@ -2108,17 +2022,11 @@ if active_bytes and active_name:
 
                     </div>
 
-                    """,
-
-                    unsafe_allow_html=True,
-
-                )
+                    """)
 
  
 
-                st.markdown(
-
-                    f"""
+                render_html(f"""
 
                     <div class="lab-card">
 
@@ -2130,11 +2038,7 @@ if active_bytes and active_name:
 
                     </div>
 
-                    """,
-
-                    unsafe_allow_html=True,
-
-                )
+                    """)
 
  
 
@@ -2198,9 +2102,7 @@ if active_bytes and active_name:
 
         else:
 
-            st.markdown(
-
-                f"""
+            render_html(f"""
 
                 <div class="lab-card" style="border-style:dashed;">
 
@@ -2214,11 +2116,7 @@ if active_bytes and active_name:
 
                 </div>
 
-                """,
-
-                unsafe_allow_html=True,
-
-            )
+                """)
 
  
 
